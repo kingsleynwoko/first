@@ -16,5 +16,4 @@ class Card:
                 return str(self.number)
 
     def __str__(self):
-        
         return self.cardstrings() + " of " + self.suit
