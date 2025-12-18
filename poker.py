@@ -1,6 +1,8 @@
 import deck
 import hand
+import ranks
 
+rankinfile =  ranks.Ranks()
 # get number of players
 print("How many players other than you are playing?")
 player_count = input()
@@ -27,6 +29,9 @@ if playerinput == "N":
 # pop the river
 river = deck_1.pop_river()
 deck_1.show_cards(river)
+
+print(rankinfile.hand_ranks(player_hand, river))
+print(rankinfile.show_ranks())
 
 # river = dealcard.river()
 # player1bet = 5
