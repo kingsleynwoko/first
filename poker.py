@@ -1,8 +1,9 @@
 import deck
-import hand
-import ranks
+import player
+import rank
+import bet
 
-rankinfile =  ranks.Ranks()
+rankinfile =  rank.Ranks()
 # get number of players
 print("How many players other than you are playing?")
 player_count = input()
@@ -14,24 +15,65 @@ deck_1.shuffle()
 # build the hands
 pc = 0
 all_hands = []
+all_wallets = []
 while pc < int(player_count):
-    all_hands.append(hand.Hand(deck_1.deal_card(2)))
+    all_hands.append(player.Hand(deck_1.deal_card(2)))
+    all_wallets.append(bet.Bets(all_hands[pc]))
     pc = pc + 1
 
-player_hand = hand.Hand(deck_1.deal_card(2))
-print("Player Hand")
-player_hand.show_hand()
-print("Would you like to bet? (Y||N)")
-playerinput = input()
-if playerinput == "N":
-    player_hand.fold_hand()
+round = 1
+lbplayer = 1
+bbplayer = 2
+while round <= 4: 
+    if lbplayer == 1:
+        playerlb = True
+    else:
+        playerlb = False
+    if bbplayer == 1:
+        playerbb = True
+    else:
+        playerbb = False  
+    player_hand = player.Hand(deck_1.deal_card(2))
+    player_wallet = bet.Bets(player_hand)
+    while round <=4:
+        print("Player Hand")
+        player_hand.show_hand()
+        print("Would you like to bet? (Y||N)")
+        playerinput = input()
+        playerbet_status = False
+        while playerbet_status == False:
+            if playerinput == "N":
+                player_hand.fold_hand(round, playerlb, playerbb)
+                playerstatus = player_hand.active
+                if player_hand.active:
+                    print("Please bet.")
+                    continue
+                break   
+            elif playerinput == "Y":
+                while round == 1 and playerbet_status == False:
+                    if playerlb == True:
+                        print("You are the little blind. Your bet is 5.")
+                        playerbet = 5
+                        playerbet_status = True
+                    elif playerbb == True:
+                        print("You are the big blind. Your bet is 10.")
+                        playerbet = 10
+                        playerbet_status = True
+                    else:
+                        print("How much would you like to bet?")
+                        playerbet_status = True
+                print("")
+                player_wallet.bet(playerbb, playerlb, 0, 10, False)
+                pass
+            else:
+                print("Invalid input. Please enter Y or N.")
 
 # pop the river
-river = deck_1.pop_river()
-deck_1.show_cards(river)
+        river = deck_1.pop_river()
+        deck_1.show_cards(river)
 
-print(rankinfile.hand_ranks(player_hand, river))
-print(rankinfile.show_ranks())
+        print(rankinfile.hand_ranks(player_hand, river))
+        print(rankinfile.show_ranks())
 
 # river = dealcard.river()
 # player1bet = 5

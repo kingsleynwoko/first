@@ -1,5 +1,5 @@
 import card
-import hand
+import player
 import deck
 import re
 
