@@ -4,7 +4,7 @@ class Bets:
         self.bbbet = 0
         self.betamount = 0
         self.pot = 0
-        self.wallet = hands.Hand.wallet
+        self.wallet = hands.wallet
 
     def littleblind(self, amount):
         self.lbbet += amount

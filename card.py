@@ -5,7 +5,7 @@ class Card:
 
     def cardstrings(self):
             if self.number == 11:
-                return "Jester"
+                return "Jack"
             elif self.number == 12:
                 return "Queen"
             elif self.number == 13:

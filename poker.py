@@ -39,41 +39,50 @@ while round <= 4:
         print("Player Hand")
         player_hand.show_hand()
         print("Would you like to bet? (Y||N)")
-        playerinput = input()
+        playerinput = input().lower()
         playerbet_status = False
+        if round == 1:
+            previousplayerbet = 0
+        else:
+            previousplayerbet = playerbet
         while playerbet_status == False:
-            if playerinput == "N":
+            if playerinput == "n":
                 player_hand.fold_hand(round, playerlb, playerbb)
                 playerstatus = player_hand.active
                 if player_hand.active:
                     print("Please bet.")
-                    continue
-                break   
-            elif playerinput == "Y":
+                    break   
+            elif playerinput == "y":
                 while round == 1 and playerbet_status == False:
                     if playerlb == True:
                         print("You are the little blind. Your bet is 5.")
                         playerbet = 5
                         playerbet_status = True
+                        allin = False
+                        folded = False
                     elif playerbb == True:
                         print("You are the big blind. Your bet is 10.")
                         playerbet = 10
                         playerbet_status = True
+                        allin = False
+                        folded = False
                     else:
                         print("How much would you like to bet?")
+                        allin = False
+                        folded = False
                         playerbet_status = True
                 print("")
-                player_wallet.bet(playerbb, playerlb, 0, 10, False)
+                player_wallet.bet(round, playerbb, playerlb, previousplayerbet, playerbet, allin, folded)
                 pass
             else:
                 print("Invalid input. Please enter Y or N.")
 
 # pop the river
-        river = deck_1.pop_river()
-        deck_1.show_cards(river)
+            river = deck_1.pop_river()
+            deck_1.show_cards(river)
 
-        print(rankinfile.hand_ranks(player_hand, river))
-        print(rankinfile.show_ranks())
+        #print(rankinfile.hand_ranks(player_hand, river))
+        #print(rankinfile.show_ranks())
 
 # river = dealcard.river()
 # player1bet = 5
