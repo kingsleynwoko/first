@@ -80,6 +80,8 @@ while round <= 4:
 # pop the river
             river = deck_1.pop_river()
             deck_1.show_cards(river)
+            print(rankinfile.hand_ranks(player_hand, river))
+            print(rankinfile.show_ranks())
 
         #print(rankinfile.hand_ranks(player_hand, river))
         #print(rankinfile.show_ranks())
